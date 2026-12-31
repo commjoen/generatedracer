@@ -52,6 +52,7 @@ export class RaceManager {
       prevProgress:      -1,       // track progress in previous frame
       prevSplineIdx:     -1,
       progress:          0,
+      beforeStart:       null,
       lapStartTime:      null,
       bestLapTime:       null,
       finishTime:        null,
@@ -85,6 +86,8 @@ export class RaceManager {
       }
       const splineIdx = nearestSplineIdxAround(car.x, car.y, s.prevSplineIdx, PROGRESS_SEARCH_WINDOW);
       const prog = SPLINE_DIST[splineIdx] / TRACK_LENGTH;
+      if (s.beforeStart === null) s.beforeStart = prog > 0.9;
+      if (s.beforeStart && s.prevProgress > 0.9 && prog < 0.1) s.beforeStart = false;
 
       // -- Checkpoint detection -----------------------------------------------
       for (let k = 0; k < NUM_CHECKPOINTS; k++) {
@@ -146,8 +149,8 @@ export class RaceManager {
         if (aFinished) return -1;
         if (bFinished) return 1;
 
-        const aProgress = a.s.lap + a.s.progress;
-        const bProgress = b.s.lap + b.s.progress;
+        const aProgress = a.s.lap + a.s.progress - (a.s.beforeStart ? 1 : 0);
+        const bProgress = b.s.lap + b.s.progress - (b.s.beforeStart ? 1 : 0);
         return bProgress - aProgress;
       });
 
@@ -156,8 +159,8 @@ export class RaceManager {
       this._state[r.i].ordinal = ORDINALS[pos] ?? `${pos + 1}th`;
     });
 
-    // Race is done when the winner (first car to finish) completes their final lap
-    if (this.winnerId !== null) {
+    // Race is done when at least half the cars have finished.
+    if (this._finishCounter >= Math.ceil(this.cars.length / 2) && this.cars.length > 0) {
       this.finished = true;
     }
   }
