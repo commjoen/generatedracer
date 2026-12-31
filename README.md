@@ -36,7 +36,7 @@ running entirely in your browser.  No installation, no account, no plugins.
 | ⌨️ Keyboard | Arrow keys **or** WASD |
 | 📱 Touchscreen | On-screen D-pad (mobile & tablet) |
 | 🎮 Gamepad | Web Gamepad API – left stick, triggers, D-pad (covers Tesla MCU steering wheel) |
-| 🏆 Race format | 3 laps, 6 drivers, real-time positions & lap times |
+| 🏆 Race format | 3 laps, 6 drivers, real-time positions & lap times; race ends when at least half finish |
 | 🐳 Docker | Run locally in one command |
 | ⭐ GitHub Stars | Star widget + live star count in the main menu |
 | 🔢 Versioning | `APP_VERSION` constant; version shown in the main menu |
